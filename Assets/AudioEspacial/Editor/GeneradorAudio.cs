@@ -24,7 +24,27 @@ public static class GeneradorAudio
         Generar("viento.wav", Viento());
         Generar("goteo.wav", Goteo());
         Generar("paso.wav", Paso());
+        Generar("alarma.wav", Alarma());
         AssetDatabase.Refresh();
+    }
+
+    /// Alarma: pitidos de dos tonos, muy brillantes (se nota mucho cuando la oclusión quita los agudos). 2 s en bucle.
+    static float[] Alarma()
+    {
+        int n = SR * 2;
+        var s = new float[n];
+        for (int i = 0; i < n; i++)
+        {
+            double t = (double)i / SR;
+            int pit = (int)(t / 0.25);
+            double tp = t - pit * 0.25;
+            if (tp > 0.17) continue;                       // silencio entre pitidos
+            double f = pit % 2 == 0 ? 960 : 720;
+            double env = Math.Min(1, tp / 0.005) * Math.Min(1, (0.17 - tp) / 0.01);
+            double v = Math.Sin(2 * Math.PI * f * t) + 0.35 * Math.Sin(2 * Math.PI * 3 * f * t) + 0.15 * Math.Sin(2 * Math.PI * 5 * f * t);
+            s[i] = (float)(v * env);
+        }
+        return s;
     }
 
     static void Generar(string nombre, float[] muestras)

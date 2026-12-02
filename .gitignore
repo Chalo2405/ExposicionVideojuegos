@@ -34,3 +34,6 @@ sysinfo.txt
 *.unitypackage
 .DS_Store
 Thumbs.db
+
+# Informe generado por la prueba completa
+PruebaCompleta_resultado.txt

@@ -88,8 +88,8 @@ public class HUDAudio : MonoBehaviour
         }
 
         // ---------------- Controles ----------------
-        Caja(new Rect(8, 8, 330, 300), new Color(0, 0, 0, 0.6f));
-        GUILayout.BeginArea(new Rect(16, 12, 320, 300));
+        Caja(new Rect(8, 8, 330, 370), new Color(0, 0, 0, 0.6f));
+        GUILayout.BeginArea(new Rect(16, 12, 320, 370));
         GUILayout.Label("Controles", estiloTitulo);
         GUILayout.Label("WASD mover · Shift correr · Clic mirar · Tab soltar ratón", estilo);
         GUILayout.Label("<b><color=#ffd54f>P2 · Audio 3D</color></b>", estilo);
@@ -102,6 +102,9 @@ public class HUDAudio : MonoBehaviour
         GUILayout.Label("Camina hacia la cueva (detrás de ti)", estilo);
         GUILayout.Label("P  Snapshot Pausa · K  modo de Ducking", estilo);
         GUILayout.Label("+ / -  VolumenMaster (parámetro expuesto)", estilo);
+        GUILayout.Label("<b><color=#ef9a9a>P4 · Mezcla avanzada</color></b>", estilo);
+        GUILayout.Label("Pasillo a la derecha-atrás (x = 25)", estilo);
+        GUILayout.Label("5  Alarma del pasillo · O  oclusión on/off", estilo);
         GUILayout.Label("F  cambiar fuente observada · H  ocultar", estilo);
         GUILayout.EndArea();
 

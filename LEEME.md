@@ -140,3 +140,27 @@ El Mixer se crea con API interna del editor (probado en 6000.3.26f1). Si fallara
 *Project → Create → Audio Mixer* llamado `MezclaPrincipal` en `Assets/AudioEspacial/Mixer/`, con los grupos,
 efectos, snapshots y parámetros expuestos de la sección 2 (clic derecho sobre un parámetro en el Inspector →
 *Expose to script*, y renómbralo en la lista *Exposed Parameters*). Luego vuelve a ejecutar *Construir todo*.
+
+## 11. P4 · Oclusión y pasillo (demo integradora)
+
+| Objeto | Qué demuestra |
+|---|---|
+| `P3_Goteo` + `OclusionAudio` | Oclusión: rayo (`Physics.Linecast`) de la fuente al Listener; si choca con la capa **ParedAudio**, Low Pass a 800 Hz y volumen al 30 % |
+| `=== P4 · Pasillo ===` (x = 25, detrás a la derecha del inicio) | Pasillo de 3 × 4 × 30 m con paredes en la capa **ParedAudio** |
+| `P4_ReverbZone_Pasillo` | Reverb Zone con preset **Hallway** (Min 7 / Max 15): suena distinto a la cueva |
+| `P4_Alarma` | Fuente 3D al fondo del pasillo con oclusión: clara dentro, tapada desde afuera |
+| `P4_ZonaSnapshot_Pasillo` | Al entrar al pasillo pasa al Snapshot de interior (baja el viento exterior) |
+
+Teclas: **5** alarma encendida/apagada · **O** oclusión activada/desactivada (para comparar).
+
+Recorrido sugerido de la demo integradora: exterior → camina junto a la pared del pasillo (alarma tapada) →
+entra al pasillo (alarma clara + reverb Hallway) → sal y entra a la cueva (reverb Cave) → **P** (Snapshot Pausa).
+
+El menú **Audio Espacial → P4: Agregar pasillo** vuelve a crear solo el pasillo sin tocar el resto de la escena.
+El HRTF (Steam Audio / Resonance Audio) no está instalado: se explica con diapositivas.
+
+## 12. Prueba completa
+
+Menú **Audio Espacial → Prueba completa (P2 + P3 + P4)**: revisa la escena, el Mixer y la oclusión con rayos,
+y luego entra en Play moviendo al jugador a la cueva y al pasillo para comprobar Snapshots, reverb y oclusión.
+El resultado se guarda en `PruebaCompleta_resultado.txt`.
